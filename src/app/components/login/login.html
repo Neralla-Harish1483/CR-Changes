@@ -1,0 +1,62 @@
+<div class="main">
+  <div class="image"></div>
+
+  <div class="form">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <mat-card>
+        <div class="header">
+          <mat-card-header>Login</mat-card-header>
+        </div>
+
+        <mat-card-content class="card-content">
+
+          <!-- Username -->
+          <div class="name">
+            <mat-form-field appearance="outline">
+              <mat-label>UserName</mat-label>
+              <input
+                matInput
+                placeholder="Enter your UserName"
+                type="text"
+                formControlName="username"
+              />
+
+              @if(loginForm.get('username')?.touched && loginForm.get('username')?.errors?.['required']){
+                <mat-error >Username is required</mat-error>
+              }
+              @else if (loginForm.get('username')?.touched && loginForm.get('username')?.errors?.['email']) {
+                <mat-error>Enter a valid email address</mat-error>
+              }
+
+            </mat-form-field>
+          </div>
+
+          <!-- Password -->
+          <div class="pswd">
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input
+                matInput
+                placeholder="Enter your Password"
+                type="password"
+                formControlName="password"
+              />
+
+              @if(loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']){
+                <mat-error >Password is required</mat-error>
+              }
+
+            </mat-form-field>
+          </div>
+
+          <!-- Button -->
+          <div class="mat-btns">
+            <button type="submit">Login</button>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+    </form>
+  </div>
+</div>

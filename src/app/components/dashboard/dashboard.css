@@ -1,0 +1,486 @@
+/* Full screen center */
+.main {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eef1f4;
+}
+
+.head {
+  background-color: #0d47a1;
+  color: white;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 400;
+  padding: 20px 20px;
+  border-radius: 10px;
+}
+
+.containerBox {
+  height: 85vh;
+  width: 85vw;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  border: 1px solid #0d47a1;
+  scrollbar-gutter: stable;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Dropdown container */
+.container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Dropdown styling */
+.container select {
+  padding: 12px 18px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background-color: white;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.container select:hover {
+  border-color: #1976d2;
+}
+
+/* Subject styling */
+.subject {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 85%;
+  margin: 0 auto;
+}
+
+.subject label {
+  font-weight: 600;
+  color: #444;
+}
+
+.subject-box {
+  padding: 15px;
+  background: #f7f8fa;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  min-height: 60px;
+  font-size: 16px;
+  color: #333;
+}
+
+.comments {
+  width: 85%;
+  height: 350px;
+  margin: 20px auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* Comments List */
+.comments-list {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f9fafc;
+}
+
+/* Individual Comment */
+.comment {
+  padding: 10px 14px;
+  background: #e3f2fd;
+  border-radius: 8px;
+  font-size: 14.5px;
+  color: #333;
+  max-width: 80%;
+}
+
+/* Input Section at Bottom */
+.input {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+.text-comment {
+  flex: 1;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14.5px;
+}
+
+.text-comment:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 5px rgba(25,118,210,0.3);
+}
+
+.input button {
+  width: 80px;
+  background: #1976d2;
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.input button:hover {
+  background: #115aa8;
+}
+
+.newCrBtn {
+  color: white;
+  background-color: #115aa8;
+  padding: 10px 40px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: larger;
+  cursor: pointer;
+}
+
+.newCrBtn:hover {
+  color: #115aa8;
+  background-color: white;
+  border: 1px solid #115aa8;
+}
+
+/* Card container */
+.cr-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+/* Header with subject and toggle */
+.cr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px 10px;
+  background: white;
+  color: #0d47a1;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+/* Arrow toggle */
+.toggle-icon {
+  font-size: 14px;
+}
+
+/* Expanded details */
+.cr-body {
+  padding: 15px 20px;
+  background: #f9fafe;
+  animation: expandFade 0.5s ease-in-out;
+}
+
+/* Description */
+.cr-description {
+  text-align: center;
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Info section */
+.cr-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Left info */
+.info-left p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Right info */
+.info-right {
+  text-align: right;
+}
+
+.prepared {
+  font-weight: 400;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+/* Smooth expand animation */
+@keyframes expandFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.right-side-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.rs-header-button {
+  background-color: white;
+  border: 1px solid #0d47a1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.newCrButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.aiButton {
+  position: relative;
+  padding: 12px 34px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(
+    120deg,
+    #6a11cb,
+    #2575fc,
+    #00c6ff,
+    #6a11cb
+  );
+  background-size: 300% 300%;
+  animation: aiGradient 4s ease infinite;
+  box-shadow: 0 6px 18px rgba(37,117,252,0.4);
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.aiButton:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(37,117,252,0.6);
+}
+
+/* Click effect */
+.aiButton:active {
+  transform: scale(0.97);
+}
+
+/* Gradient Animation */
+@keyframes aiGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* show panel  */
+.ai-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* POPUP PANEL */
+.ai-panel {
+  position: absolute;
+  top: 45px;               /* appears just below button */
+  right: 0;
+  width: 320px;
+  height: 380px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  animation: slideDown 0.3s ease;
+}
+
+/* HEADER */
+.ai-header {
+  background: #0d47a1;
+  color: white;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px 12px 0 0;
+  font-weight: 500;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* BODY */
+.ai-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f7f9fc;
+}
+
+.ai-content {
+  font-size: 14px;
+  color: #333;
+}
+
+/* FOOTER INPUT */
+.ai-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: white;
+  border-radius: 0 0 12px 12px;
+}
+
+.ai-footer input {
+  flex: 1;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.ai-footer input:focus {
+  border-color: #1976d2;
+}
+
+.send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background: #115aa8;
+}
+
+/* ANIMATION */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.crId {
+  color: black;
+}
+
+/* ========================================= */
+/* FIXED DASHBOARD LAYOUT - UPDATED */
+/* ========================================= */
+.dbDashBoard {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.fixed-header {
+  flex-shrink: 0;          /* Don't shrink */
+  background: white;
+  padding: 10px 0 15px 0;
+  z-index: 10;
+  position: sticky;
+  top: 0;
+}
+
+.newCrButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.fixed-header h2 {
+  margin: 0;
+  padding: 10px 0;
+  background: white;
+}
+
+.list-of-cr {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding: 5px 0;
+}
+
+/* Scrollbar styling */
+.list-of-cr::-webkit-scrollbar {
+  width: 8px;
+}
+
+.list-of-cr::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.list-of-cr::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.list-of-cr::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}

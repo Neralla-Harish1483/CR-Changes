@@ -1,0 +1,38 @@
+.snack-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  background: linear-gradient(135deg, #1e1e2f, #2c2c44);
+  color: #ffffff;
+
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+  font-size: 14px;
+}
+
+/* Message text */
+.snack-message {
+  flex: 1;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Action button */
+.snack-action {
+  color: white !important;
+  background-color: black;
+  border: 1px solid white;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.snack-action:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+}

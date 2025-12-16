@@ -1,0 +1,84 @@
+<h2 mat-dialog-title>
+  Discussion on CR-{{ data.crId }}
+</h2>
+
+<mat-dialog-content>
+
+  <label style="font-weight: 400; margin-bottom: 6px; display: block;">
+    Do you want to proceed with the meeting right now?
+  </label>
+
+  <div>
+    <mat-radio-group [(ngModel)]="meetingChoice">
+      <mat-radio-button value="yes">Yes</mat-radio-button>
+      <mat-radio-button value="no">No</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+
+  @if (meetingChoice === 'yes') {
+    <mat-form-field class="full-width">
+      <mat-label>Meeting Link</mat-label>
+      <input matInput [(ngModel)]="meetingLink" disabled />
+    </mat-form-field>
+  }
+
+
+  @if (meetingChoice === 'no') {
+    
+      <!-- DATE  -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Select Meeting Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          [(ngModel)]="meetingDate"
+        />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- TIME  -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Select Meeting Time</mat-label>
+        <input
+          matInput
+          type="time"
+          [(ngModel)]="meetingTime"
+        />
+      </mat-form-field>
+
+  }
+
+</mat-dialog-content>
+
+@if (meetingChoice === 'yes') {
+  <mat-dialog-actions align="end">
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="meetingStarted"
+    (click)="startMeeting()">
+    Start
+  </button>
+
+  <button
+    mat-raised-button
+    color="warn"
+    [disabled]="!meetingStarted"
+    (click)="endMeeting()">
+    End
+  </button>
+</mat-dialog-actions>
+}
+@else if (meetingChoice === 'no') {
+  <mat-dialog-actions>
+    <button
+    mat-raised-button
+    color="primary"
+    (click)="arrangeMeeting()"
+    >
+    Arrange
+    </button>
+  </mat-dialog-actions>
+}

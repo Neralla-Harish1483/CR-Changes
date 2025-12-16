@@ -1,0 +1,108 @@
+@if(roleId !== 1){
+  <h2 mat-dialog-title>{{ data.crSubject }}</h2>
+<form [formGroup]="changesForm" (ngSubmit)="save()">
+
+<mat-dialog-content class="content">
+
+  <!-- CR Context (Optional) -->
+  <div *ngIf="data.crSubject" class="field">
+    <span class="label">CR Context</span>
+    <div class="subject-box" formControlName="subject">{{ data.subject }}</div>
+    <input type="hidden" formControlName="subject"/>
+    <input type="hidden" formControlName="crSubject"/>
+  </div>
+
+  <!-- Description -->
+  <div class="field">
+    <span class="label">Description</span>
+    <textarea rows="4" placeholder="Enter description" formControlName="description"></textarea>
+  </div>
+
+  <!-- Media -->
+  <div class="field">
+    <span class="label">Media</span>
+    <input type="file" (change)="onFileSelect($event)"/>
+    
+    <!-- Image preview -->
+    <div *ngIf="previewUrl" class="image-preview">
+      <img [src]="previewUrl" alt="Uploaded Image" />
+    </div>
+  </div>
+
+  <!-- Submitted By -->
+  <div class="field">
+    <span class="label">Submitted By</span>
+    <input type="text" placeholder="Your name" formControlName="subBy"/>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" type="submit">Save</button>
+</mat-dialog-actions>
+</form>
+
+}
+
+@if (roleId === 1) {
+<form [formGroup]="crForm" (ngSubmit)="createCr()">
+
+  <mat-dialog-content>
+
+    <!-- Project -->
+    <div class="form-group">
+      <label>Select Project</label>
+      <select formControlName="project">
+        <option value="">-- Select --</option>
+        @for (item of projects(); track $index) {
+          <option [value]="item.projectId">{{ item.project_name }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Subject -->
+    <div class="form-group">
+      <label>Enter the Subject</label>
+      <input type="text" formControlName="subject" />
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label>Enter the Description</label>
+      <textarea formControlName="description"></textarea>
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-group">
+      <label>Upload Document</label>
+      <input type="file" (change)="onFileChange($event)" />
+    </div>
+
+    <!-- Dates -->
+    <div class="form-group">
+      <label>Due Date</label>
+      <div class="date-row">
+        <input type="date" formControlName="fromDate" />
+        <input type="date" formControlName="toDate" />
+      </div>
+    </div>
+
+    <!-- Prepared By -->
+    <div class="form-group">
+      <label>Document Prepared By</label>
+      <input type="text" formControlName="preparedBy" />
+    </div>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" type="submit">
+      Create
+    </button>
+  </mat-dialog-actions>
+</form>
+}
+
+
+

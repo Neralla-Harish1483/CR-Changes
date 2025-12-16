@@ -1,0 +1,193 @@
+<div class="main">  
+  <div class="containerBox">
+    <h1 class="head">CR Track Management System</h1>
+
+    @if (roleId!=='1') {
+      <div class="container">
+
+        <!-- Projects -->
+        <select (change)="onProjectChange($event)">
+          <option disabled selected>Select Project</option>
+          <option *ngFor="let p of projects()" [value]="p.project_name">{{ p.project_name }}</option>
+        </select>
+
+          <!-- CR -->
+        <select (change)="onCrIdChange($event)">
+          <option disabled selected>Select CR</option>
+          <option *ngFor="let cr of filterCrId" [value]="cr.cr_id" class="crId">
+            {{ cr.cr_id }}
+          </option>
+
+          <option *ngIf="filterCrId.length===0">NotAvailable</option>
+        </select>    
+
+       @if(selectedCrId.length===0){
+        <select>
+          <option selected disabled>Status</option>
+        </select>
+       } 
+
+        
+      @else if(selectedCrId.length > 0) {
+
+        <select
+          [ngStyle]="{
+            'background-color': getStatusColor(selectedCrId[0].statusid),
+            'color': 'white'
+          }">
+
+          @for (s of selectedCrId; track $index) {
+            <option selected>
+              {{ getStatusText(s.statusid) }}
+            </option>
+          }
+
+        </select>
+
+      }
+      
+    </div>
+
+      <!-- Subject -->
+    <div class="subject">
+      <label>Subject</label>
+      <div class="subject-box">
+
+        @if (selectedCrId.length === 0) {
+          {{defaultSubject}}
+        }
+
+        @else if (selectedCrId.length) {
+          
+          @for(s of selectedCrId;track $index){
+            {{s.subject}}
+          }
+        }
+
+      </div>
+    </div>
+
+    <!-- comments section. -->
+    <div class="comments">
+
+     <div class="comments-list">
+      <div class="comment" *ngFor="let c of filterCrChanges">
+        <strong>{{ c.subject }}</strong> - {{ c.description }} (by {{ c.submitted_by }}) 
+      </div>
+      </div>
+
+      <!-- Input fixed at bottom -->
+      <div class="input">
+        <input
+          type="text"
+          class="text-comment"
+          placeholder="Enter Your Comment Subject Here"
+          [(ngModel)]="newComment"
+          (keyup.enter)="openAddCommentDialog()"
+        />
+        <button 
+        [disabled]="!newComment.trim()" 
+        (click)="openAddCommentDialog()">Add</button>
+      </div>
+
+    </div>
+
+    }
+
+    
+    @if (roleId === '1') {
+      <div class="dbDashBoard">
+
+          <!-- FIXED HEADER -->
+        <div class="fixed-header">
+          <div class="newCrButton">
+            <button (click)="newCr()" class="newCrBtn">New</button>
+
+            <div class="ai-wrapper">
+              <button class="aiButton" (click)="openAi()">AI Assistance</button>
+
+              @if (showAiPanel()) {
+                <div class="ai-panel">
+                  <div class="ai-header">
+                    <span>AI Assistance</span>
+                    <button class="close-btn" (click)="closeAi()">✕</button>
+                  </div>
+
+                  <div class="ai-body">
+                    <div class="ai-content">
+                      <!-- AI data -->
+                    </div>
+                  </div>
+
+                  <div class="ai-footer">
+                    <input type="text" placeholder="Ask..." />
+                    <button class="send-btn">➤</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+
+          <h2>List of CR's</h2>
+      </div>
+
+      <!-- SCROLLABLE CONTENT -->
+      <div class="list-of-cr">
+        @if (crList().length === 0) {
+          CR are not available
+        }
+        @else {
+          <div *ngFor="let c of crList()" class="cr-card">
+
+            <div class="cr-header" (click)="openCr(c)">
+              <span class="cr-subject">{{ c.subject }}</span>
+
+              <div class="right-side-header">
+                <button class="rs-header-button"
+                  [ngStyle]="{
+                    'background-color': getStatusColor(c.statusid),
+                    'color': 'white'
+                  }">
+                  {{ getStatusShort(c.statusid) }}
+                </button>
+
+                <button class="rs-header-button" (click)="openMeet(c.cr_id)">M</button>
+                <span class="toggle-icon">
+                  {{ selectedCr?.cr_id === c.cr_id ? '▲' : '▼' }}
+                </span>
+              </div>
+            </div>
+
+            @if (selectedCr?.cr_id === c.cr_id) {
+              <div class="cr-body">
+                <p class="cr-description">{{ c.description }}</p>
+
+                <div class="cr-info">
+                  <div class="info-left">
+                    <p><strong>Project:</strong> {{ c.project }}</p>
+                    <p><strong>Duration:</strong>
+                      {{ c.from_date | date:'dd-MMM-yyyy' }} →
+                      {{ c.to_date | date:'dd-MMM-yyyy' }}
+                    </p>
+                  </div>
+
+                  <div class="info-right">
+                    <p><strong>Prepared By</strong></p>
+                    <span class="prepared">{{ c.prepared_by }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+    </div>
+    }
+
+    
+
+  </div>
+</div>
+
